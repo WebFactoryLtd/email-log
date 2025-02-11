@@ -28,6 +28,7 @@ class EmailLog {
 	 * Flag to track if the plugin is loaded.
 	 *
 	 * @since 2.0
+	 *
 	 * @access private
 	 *
 	 * @var bool
@@ -38,6 +39,7 @@ class EmailLog {
 	 * Flag to override plugin API.
 	 *
 	 * @since 2.4.5
+	 *
 	 * @access private
 	 *
 	 * @var bool
@@ -48,6 +50,7 @@ class EmailLog {
 	 * Plugin file path.
 	 *
 	 * @since 2.0
+	 *
 	 * @access private
 	 *
 	 * @var string
@@ -156,14 +159,23 @@ class EmailLog {
 	}
 
 	/**
+	 * Load Textdomain.
+	 */
+	public function load_textdomain() {
+		if ( $this->loaded ) {
+			return;
+		}
+
+		load_plugin_textdomain( 'email-log', false, $this->translations_path );
+	}
+
+	/**
 	 * Load the plugin.
 	 */
 	public function load() {
 		if ( $this->loaded ) {
 			return;
 		}
-
-		load_plugin_textdomain( 'email-log', false, $this->translations_path );
 
 		$this->table_manager->load();
 
