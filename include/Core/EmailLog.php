@@ -163,7 +163,7 @@ class EmailLog {
 			return;
 		}
 
-		load_plugin_textdomain( 'email-log', false, $this->translations_path );
+		add_action( 'init', array( $this, 'init_actions' ) );
 
 		$this->table_manager->load();
 
@@ -179,6 +179,16 @@ class EmailLog {
 		 * @since 2.0
 		 */
 		do_action( 'el_loaded' );
+	}
+
+	/**
+	 * Fire any WordPress init actions required.
+	 *
+	 * @since 2.4.10
+	 * @return void
+	 */
+	public function init_actions(){
+		load_plugin_textdomain( 'email-log', false, $this->translations_path );
 	}
 
 	/**
