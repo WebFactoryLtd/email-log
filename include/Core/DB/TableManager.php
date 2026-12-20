@@ -23,7 +23,7 @@ class TableManager implements Loadie {
 	const DB_OPTION_NAME = 'email-log-db';
 
 	/* Database version */
-	const DB_VERSION = '0.3';
+	const DB_VERSION = '0.4';
 
 	/**
 	 * Setup hooks.
@@ -508,7 +508,7 @@ class TableManager implements Loadie {
 				attachments TEXT NOT NULL,
 				sent_date timestamp NOT NULL,
 				attachment_name VARCHAR(1000),
-				ip_address VARCHAR(15),
+				ip_address VARCHAR(45),
 				result TINYINT(1),
 				error_message VARCHAR(1000),
 				PRIMARY KEY  (id)
